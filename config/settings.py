@@ -47,6 +47,9 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'dojoApp',
     'eventosApp',
+    'rest_framework',
+    'drf_spectacular',
+    'dojoApi',
 ]
 
 MIDDLEWARE = [
@@ -146,3 +149,50 @@ EMAIL_USE_TLS = True
 EMAIL_HOST_USER = 'jpg7105@gmail.com'
 EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD')
 DEFAULT_FROM_EMAIL = 'Club TaeKwonDo QUAUHTLI <jpg7105@gmail.com>'
+
+from datetime import timedelta
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
+REST_FRAMEWORK = {
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ),
+    'DEFAULT_PERMISSION_CLASSES': (
+        'rest_framework.permissions.IsAuthenticated',
+    ),
+}
+
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=60),
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
+    'AUTH_HEADER_TYPES': ('Bearer',),
+}
+
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'API Club TaeKwonDo QUAUHTLI - ITF',
+    'DESCRIPTION': 'API RESTful para la gestión de Alumnos, Eventos e Inscripciones con autenticación JWT y control de acceso por roles.',
+    'VERSION': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,
+    'SECURITY': [
+        {
+            'BearerAuth': []
+        }
+    ],
+    'COMPONENTS': {
+        'securitySchemes': {
+            'BearerAuth': {
+                'type': 'http',
+                'scheme': 'bearer',
+                'bearerFormat': 'JWT'
+            }
+        }
+    }
+}
+
+#cierre de sesion al salir del navegador
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True
+SESSION_COOKIE_AGE = 1800  # 30 minutos
+SESSION_SAVE_EVERY_REQUEST = True  # Reinicia el temporizador de sesión en cada solicitud

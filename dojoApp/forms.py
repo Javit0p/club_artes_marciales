@@ -8,7 +8,7 @@ class AlumnoForm(forms.ModelForm):
         widgets = {
             'nombre': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Ej. Javier Pérez'}),
             'documento': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Ej. 1234567-5'}),
-            'horario': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Ej. Horario infantil'}),
+            'horario': forms.Select(attrs={'class': 'form-select'}),
             'cinturon': forms.Select(attrs={'class': 'form-select'}),
             'estado': forms.Select(attrs={'class': 'form-select'}),
             'foto': forms.ClearableFileInput(attrs={'class': 'form-control'}),

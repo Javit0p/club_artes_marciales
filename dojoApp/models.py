@@ -12,8 +12,8 @@ class CategoriaCinturon(models.Model):
         return self.nombre
 
 rut_validator = RegexValidator(
-    regex=r'^\d{7}-[\dkK]$',
-    message="El RUT debe tener el formato exacto de 7 números, un guión y el dígito verificador (ejemplo: 1234567-k)."
+    regex=r'^\d{7,9}-[\dkK]$',
+    message="El RUT debe tener el formato exacto de 7 a 9 números, un guión y el dígito verificador (ejemplo: 1234567-k o 1234567-K)."
 )
 
 class Alumno(models.Model):
@@ -22,9 +22,14 @@ class Alumno(models.Model):
         ('Inactivo', 'Inactivo'),
     ]
 
+    Horario_CHOICES = [
+        ('Horario infantil', 'Horario infantil'),
+        ('Horario adulto', 'Horario adulto'),
+    ]
+
     nombre = models.CharField(max_length=100, verbose_name="Nombre Completo")
     documento = models.CharField(max_length=20, unique=True, validators=[rut_validator], verbose_name="Documento / RUT", error_messages={'unique': "Este alumno ya está registrado."})
-    horario = models.CharField(max_length=100, verbose_name="Horario de Entrenamiento")
+    horario = models.CharField(max_length=100, choices=Horario_CHOICES, verbose_name="Horario de Entrenamiento")
     cinturon = models.ForeignKey(CategoriaCinturon, on_delete=models.CASCADE, related_name='alumnos', verbose_name="Cinturón")
     estado = models.CharField(max_length=10, choices=ESTADO_CHOICES, default='Activo', verbose_name="Estado")
     fecha_ingreso = models.DateField(auto_now_add=True, verbose_name="Fecha de Ingreso")
