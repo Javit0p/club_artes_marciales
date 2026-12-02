@@ -9,10 +9,6 @@
                 Usuario: {{ user.username }} 
                 ({% if es_admin %}Administrador{% elif es_supervisor %}Supervisor{% else %}Administrativo{% endif %})
             </span>
-            <form action="{% url 'logout' %}" method="post" class="d-inline">
-                {% csrf_token %}
-                <button type="submit" class="btn btn-outline-danger btn-sm">Cerrar Sesión</button>
-            </form>
         </div>
     </div>
 

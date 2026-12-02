@@ -1,8 +1,21 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block content %}
 <div class="container my-5">
-    <div class="row justify-content-center">
+    <div class="row justify-content-center align-items-center">
+        
+        <!-- 1. COLUMNA IZQUIERDA: Aquí va la imagen nueva -->
+        <div class="col-md-6 d-none d-md-block mb-4 mb-md-0">
+            <div class="card shadow border-0 rounded-4 overflow-hidden">
+                <img src="{% static 'dojoApp/images/imagen_iniciar_sesion.png' %}" 
+                    alt="Club TaeKwonDo QUAUHTLI" 
+                    class="img-fluid w-100" 
+                    style="object-fit: cover; max-height: 460px;">
+            </div>
+        </div>
+
+        <!-- 2. COLUMNA DERECHA: Aquí queda tu formulario original intacto -->
         <div class="col-md-5">
             <div class="card shadow border-0 rounded-4">
                 <div class="card-body p-4">
@@ -33,6 +46,7 @@
                 </div>
             </div>
         </div>
+
     </div>
 </div>
 {% endblock %}

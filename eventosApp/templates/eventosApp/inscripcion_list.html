@@ -33,7 +33,7 @@
                                 <small class="text-muted">{{ inscripcion.alumno.documento }}</small>
                             </td>
                             <td>{{ inscripcion.evento.titulo }}</td>
-                            <td>{{ inscripcion.fecha_registro|date:"d/m/Y" }}</td>
+                            <td>{{ inscripcion.fecha_inscripcion|date:"d/m/Y" }}</td>
                             <td>
                                 {% if inscripcion.estado_pago == 'Pagado' or inscripcion.estado_pago == 'pagado' %}
                                     <span class="badge bg-success">Pagado</span>
