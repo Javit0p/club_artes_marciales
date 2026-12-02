@@ -73,6 +73,7 @@
                 </div>
             </a>
             
+            {% if request.user.is_authenticated %}
             <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -80,7 +81,7 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto align-items-center gap-1">
                     <li class="nav-item">
-                        <a class="nav-link active fw-semibold px-3" href="{% url 'dashboard' %}">
+                        <a class="nav-link fw-semibold px-3" href="{% url 'dashboard' %}">
                             <i class="bi bi-people-fill me-1"></i> Panel de Control
                         </a>
                     </li>
@@ -99,17 +100,20 @@
                             <i class="bi bi-journal-check me-1"></i> Inscripciones
                         </a>
                     </li>
-                    <li class="nav-item ms-lg-2">
-                        <span class="navbar-text me-3">
+                    <li class="nav-item d-flex align-items-center ms-lg-2 mt-2 mt-lg-0">
+                        <span class="navbar-text me-3 text-light">
                             Usuario: <strong>{{ request.user.username }}</strong>
                         </span>
-                        <form action="{% url 'logout' %}" method="post" class="d-inline">
+                        <form action="{% url 'logout' %}" method="post" class="d-inline m-0">
                             {% csrf_token %}
-                            <button type="submit" class="btn btn-outline-danger btn-sm">Cerrar Sesión</button>
+                            <button type="submit" class="btn btn-outline-danger btn-sm">
+                                <i class="bi bi-box-arrow-right me-1"></i> Cerrar Sesión
+                            </button>
                         </form>
                     </li>
                 </ul>
             </div>
+            {% endif %}
         </div>
     </nav>
 
